@@ -30,7 +30,7 @@ Consumers download the asset for their platform from the tag they want — no pa
 * Nothing is installed to `/usr/local`.
 * Nothing is written to `~/.config/artha.conf` (scratch `HOME`/`XDG_*` directories are used at runtime).
 * Nothing is downloaded or replaced at build time; dependencies are located by read-only `pkg-config --modversion` queries (`pc_minimum` in `deps.json`).
-* On hosts where linuxbrew shadows the system toolchain in `PATH`, run builds with `PATH=/usr/bin:$PATH`.
+* On hosts where linuxbrew shadows the system toolchain in `PATH`, ensure `/usr/bin` precedes it on `PATH` before running builds.
 
 ## What ships per release
 

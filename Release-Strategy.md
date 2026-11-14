@@ -69,7 +69,7 @@ No — not in the strict sense. Trunk-based development requires all developers 
 * Squash-merge feature branches; merge commits for PRs into `main`.
 * PR title: `<TYPE>: <SCOPE> - <TITLE>`, `TYPE ∈ {epic, feature, user-story, bug, task, sub-task}`.
 * PR body: `closes #<issue>` / `fixes #<issue>` to auto-close linked issue.
-* Never touch `~/.config/artha.conf`, `/usr/local`, or `:0` (read-only); GUI tests run on nested Xephyr `:94` only; scratch `HOME`/`XDG_*`; host builds use `PATH=/usr/bin:$PATH`.
+* Never touch `~/.config/artha.conf`, `/usr/local`, or `:0` (read-only); GUI tests run on nested Xephyr `:94` only; scratch `HOME`/`XDG_*`; ensure `/usr/bin` on `PATH` for host builds; never `/usr/local` or artha-origin flatpak.
 
 ## Wiki navigation
 

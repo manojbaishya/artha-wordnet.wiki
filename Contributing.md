@@ -79,8 +79,8 @@ self-contained in the maven/uv/pnpm sense:
 * The C compiler/linker and system libraries (gtk4, glib, wordnet, X11)
   remain platform dependencies located by pkg-config's built-in search
   path — no distro-specific `PKG_CONFIG_PATH` is hardcoded.
-* On hosts where linuxbrew shadows the system toolchain, run builds with
-  `PATH=/usr/bin:$PATH task <recipe>`.
+* On hosts where linuxbrew shadows the system toolchain, ensure `/usr/bin`
+  precedes it on `PATH`, then run `task <recipe>`.
 
 Recipes: `build`, `install`, `run`, `debug`, `rebuild`, `clean`, `default`,
 `test`, `test-behavioral`. Artifacts stay under the gitignored `sandbox/`;

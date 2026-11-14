@@ -16,14 +16,14 @@ This wiki page documents the project-wide agent operating instructions for Artha
 Artha is built exclusively with **xmake** (pinned to **3.1.2** in `deps.json`). xmake is reused from a shared versioned user cache at `~/.artha-cache/xmake-3.1.2/` via `Taskfile.yml`. Nothing is installed to `/usr/local` and nothing is written to `~/.config/artha.conf`. All build artifacts stay inside the gitignored `sandbox/` directory.
 
 ```sh
-PATH=/usr/bin:$PATH task build
-PATH=/usr/bin:$PATH task install
-PATH=/usr/bin:$PATH task run
-PATH=/usr/bin:$PATH task test
-PATH=/usr/bin:$PATH task test-behavioral   # needs Xephyr :94
+task build
+task install
+task run
+task test
+task test-behavioral   # needs Xephyr :94
 ```
 
-Use `PATH=/usr/bin:$PATH` on hosts where linuxbrew shadows the system toolchain.
+Use `/usr/bin` on `PATH` (ensure it precedes the host toolchain) on hosts where linuxbrew shadows the system toolchain.
 
 ## Dependencies (single source of truth: `deps.json`)
 

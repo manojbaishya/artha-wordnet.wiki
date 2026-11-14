@@ -19,10 +19,10 @@ touched.
 
 ```sh
 # configure, build, then run unit + integration tests
-PATH=/usr/bin:$PATH task test
+task test
 
 # run behavioural (app + UI) Gherkin scenarios (needs Xephyr :94)
-PATH=/usr/bin:$PATH task test-behavioral
+task test-behavioral
 ```
 
 `task test` also builds `artha-unit-test` and `artha-integration-test`

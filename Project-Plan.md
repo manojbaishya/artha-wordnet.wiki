@@ -139,4 +139,4 @@ Uses flite speech engine + Moby phonetics (from TODO).
 * Squash-merge feature branches; merge commits for PRs into `main`.
 * PR title: `<TYPE>: <SCOPE> - <TITLE>`, `TYPE ∈ {epic, feature, user-story, bug, task, sub-task}`.
 * PR body: `closes #<issue>` / `fixes #<issue>` to auto-close linked issue.
-* `:0` is read-only; GUI tests run on nested Xephyr `:94` only; scratch `HOME`/`XDG_*`; never `~/.config/artha.conf`; host builds use `PATH=/usr/bin:$PATH`; never `/usr/local` or artha-origin flatpak.
+* `:0` is read-only; GUI tests run on nested Xephyr `:94` only; scratch `HOME`/`XDG_*`; never `~/.config/artha.conf`; ensure `/usr/bin` on `PATH` for host builds; never `/usr/local` or artha-origin flatpak.

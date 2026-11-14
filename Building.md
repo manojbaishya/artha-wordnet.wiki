@@ -42,7 +42,7 @@ The generated manifest is committed; `--check` is the drift guard.
   (loaded at runtime via `dlopen()`; Artha runs fine without them)
 
 On hosts where linuxbrew's `ld`/`as`/`ar` shadow the system ones in
-`PATH`, invoke xmake as `PATH=/usr/bin:$PATH xmake ...`.
+`PATH`, ensure `/usr/bin` is on `PATH` first, then invoke `xmake ...`.
 
 ## Build
 
