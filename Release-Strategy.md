@@ -63,6 +63,21 @@ All related feature branches are merged into this branch and tested together to 
 | Merge to `main` | End of cycle | Stabilised release branch merged to `main`; `main` remains stable |
 | Tag + release | — | Versioned GitHub Release with assets |
 
+## GitHub Release artifacts
+
+When a release tag `vX.Y.Z` is pushed to `main` (only after the release branch is merged back), `.github/workflows/release.yml` is triggered and:
+
+1. Runs xmake release build, `task install` into `sandbox/stage`, then unit + integration tests.
+2. Produces a source tarball `artha-X.Y.Z.tar.gz` of `sandbox/stage` plus a `.sha256` checksum file.
+3. Builds the Flatpak bundle `org.artha.Artha.flatpak` with flatpak-builder (GNOME 51).
+4. Creates a GitHub Release via `gh release create`, marked `prerelease` when the tag contains `-rc`, `-beta`, or `-alpha`, and uploads the tarball, checksum, and Flatpak bundle as assets.
+
+Version single source of truth: `xmake.lua` `set_version()` / `ARTHA_VERSION`. No duplicated version strings across build/CI/packaging. Historical entries (NEWS, ChangeLog, metainfo `<release>`) document past releases and are not updated.
+
+### Dry-run
+
+Before a real release, test `release.yml` on a throwaway tag (e.g. `v0.0.1-smoke`), verify assets upload, then delete the tag and release.
+
 ## Is this trunk-based development?
 
 No — not in the strict sense. Trunk-based development requires all developers to integrate into the main trunk at least daily, with feature branches living hours, not days. Artha's model keeps longer-lived release and feature branches with a 1–2 week stabilisation cadence. It is closer to a **release-train / scheduled release-branching model** (GitFlow-lite) than trunk-based development.
