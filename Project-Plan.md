@@ -52,7 +52,7 @@ Test pyramid for the WNI layer and app behaviour.
 |-------|------|-------|--------|-------|
 | Unit + integration + behavioural test harness | `user-story` | `test` | DONE (#6, closed by #12) | GLib GTest unit (12), integration vs real WordNet DB (4), Gherkin+Python behavioural (2) |
 | xmake targets `artha-unit-test` / `artha-integration-test` | `sub-task` | `build` | DONE (in #12) | linked into `task test` |
-| Taskfile `task test` / `task test-behavioral` | `sub-task` | `build` | DONE (in #12) | run with `PATH=/usr/bin:$PATH` |
+| Taskfile `task test` / `task test-behavioral` | `sub-task` | `build` | DONE (in #12) | run with `/usr/bin` on `PATH` |
 | `__pycache__/` gitignore | `sub-task` | `build` | DONE (in #12) | behavioural runner artifacts |
 
 ### Feature: Preferences & Help Windows
