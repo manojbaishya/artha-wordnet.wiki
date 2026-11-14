@@ -26,6 +26,8 @@ release/v-Y26.M11.W{Week-Index-1-Based}
 
 This branch is **unstable during stabilisation**. Development and test branches fan out from it and develop in their own silos. At the end of the cycle the branch is stabilised and merged back to `main`. `main` is always stable with an X-count set of features.
 
+* Branch protection: **PR-required** — no direct pushes; all changes to `release/v-*` enter via merged PRs. CI status checks must pass before merge.
+
 ## 3. Development and test branches
 
 Feature, bug, task, and sub-task branches fan out from the active `release/v-*` staging branch and develop in isolation:
@@ -50,6 +52,8 @@ pre-release/v-Y26.M11.W{Week-Index-1-Based}-FeatureSet{i}
 
 All related feature branches are merged into this branch and tested together to stabilise their interactions. Once stable, it is merged into the `release/v-*` staging branch.
 
+* Branch protection: **PR-required** — no direct pushes; all changes to `pre-release/*` enter via merged PRs. CI status checks must pass before merge.
+
 ## Release cycle cadence
 
 | Phase | Duration | Action |
@@ -66,6 +70,7 @@ No — not in the strict sense. Trunk-based development requires all developers 
 ## Merge policy (recap)
 
 * Merge to `main` only via PR; no direct push; no force-push after review.
+* `release/v-*` unstable staging branches and `pre-release/*` integration branches are also **protected**: PR-required, no direct pushes, CI status checks must pass before merge.
 * Squash-merge feature branches; merge commits for PRs into `main`.
 * PR title: `<TYPE>: <SCOPE> - <TITLE>`, `TYPE ∈ {epic, feature, user-story, bug, task, sub-task}`.
 * PR body: `closes #<issue>` / `fixes #<issue>` to auto-close linked issue.
